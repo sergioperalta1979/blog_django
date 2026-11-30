@@ -62,6 +62,13 @@ Si el puerto 8000 está ocupado, se puede usar otro:
 python manage.py runserver 8001
 ```
 
+## Páginas
+
+| Ruta | Página |
+|---|---|
+| `/` | Inicio |
+| `/acerca/` | Acerca de |
+
 ## Aplicaciones
 
-- `posts`: aplicación inicial para manejar las publicaciones del blog.
+- `posts`: aplicación para manejar las publicaciones del blog. Tiene las vistas, las rutas, las plantillas (`posts/templates/posts/`) y el CSS (`posts/static/posts/css/estilos.css`).
