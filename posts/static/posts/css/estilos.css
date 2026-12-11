@@ -67,3 +67,22 @@ section {
     color: #6b7280;
     padding: 16px;
 }
+
+/* Posts del blog */
+.post {
+    margin-top: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #d9dee4;
+}
+
+.post h2,
+.post h3 {
+    margin-bottom: 4px;
+    border-bottom: none;
+}
+
+.post-datos {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #6b7280;
+}

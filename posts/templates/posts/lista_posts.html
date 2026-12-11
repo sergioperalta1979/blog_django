@@ -1,0 +1,19 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Posts | Mi Blog{% endblock %}
+
+{% block content %}
+    <h1>Posts</h1>
+
+    {% for post in posts %}
+        <article class="post">
+            <h2>{{ post.titulo }}</h2>
+            <p class="post-datos">
+                Por {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y" }} · {{ post.get_estado_display }}
+            </p>
+            <p>{{ post.contenido }}</p>
+        </article>
+    {% empty %}
+        <p>Todavía no hay posts publicados.</p>
+    {% endfor %}
+{% endblock %}

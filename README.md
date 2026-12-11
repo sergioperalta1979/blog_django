@@ -62,13 +62,44 @@ Si el puerto 8000 está ocupado, se puede usar otro:
 python manage.py runserver 8001
 ```
 
+## Base de datos y migraciones
+
+El proyecto usa SQLite. El archivo `db.sqlite3` no se sube al repositorio (está en `.gitignore`), así que hay que crearlo en cada PC aplicando las migraciones:
+
+```bash
+python manage.py migrate
+```
+
+## Panel de administración
+
+Los posts se cargan desde el panel de administración de Django.
+
+1. Crear un superusuario (pide nombre, email y contraseña):
+
+```bash
+python manage.py createsuperuser
+```
+
+2. Iniciar el servidor:
+
+```bash
+python manage.py runserver
+```
+
+3. Entrar a http://127.0.0.1:8000/admin/ (o al puerto que se esté usando) con el superusuario.
+4. En la sección **Posts**, crear publicaciones con título, contenido, autor y estado.
+
+Solo los posts con estado **Publicado** aparecen en el sitio. Los que están en Borrador o Archivado quedan solo en el panel.
+
 ## Páginas
 
 | Ruta | Página |
 |---|---|
-| `/` | Inicio |
+| `/` | Inicio, con los últimos 3 posts publicados |
+| `/posts/` | Lista de todos los posts publicados |
 | `/acerca/` | Acerca de |
+| `/admin/` | Panel de administración |
 
 ## Aplicaciones
 
-- `posts`: aplicación para manejar las publicaciones del blog. Tiene las vistas, las rutas, las plantillas (`posts/templates/posts/`) y el CSS (`posts/static/posts/css/estilos.css`).
+- `posts`: aplicación para manejar las publicaciones del blog. Tiene el modelo `Post`, el admin, las vistas, las rutas, las plantillas (`posts/templates/posts/`) y el CSS (`posts/static/posts/css/estilos.css`).

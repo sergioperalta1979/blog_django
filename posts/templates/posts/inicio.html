@@ -7,11 +7,27 @@
     <p>Gracias por pasar. Este es el lugar donde voy a publicar lo que aprendo programando.</p>
 
     <section>
+        <h2>Últimos posts</h2>
+        {% for post in posts %}
+            <article class="post">
+                <h3>{{ post.titulo }}</h3>
+                <p class="post-datos">
+                    Por {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y" }}
+                </p>
+                <p>{{ post.contenido|truncatewords:30 }}</p>
+            </article>
+        {% empty %}
+            <p>Todavía no hay posts publicados.</p>
+        {% endfor %}
+        <p><a href="{% url 'lista_posts' %}">Ver todos los posts</a></p>
+    </section>
+
+    <section>
         <h2>Sobre el proyecto</h2>
         <p>
             El blog empezó como un programa de consola en Python y ahora se está
-            transformando en un sitio web con Django. Por ahora tiene dos páginas;
-            las publicaciones llegan en las próximas etapas.
+            transformando en un sitio web con Django. Las publicaciones se cargan
+            desde el panel de administración y se leen de la base de datos.
         </p>
     </section>
 {% endblock %}
