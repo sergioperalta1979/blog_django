@@ -1,0 +1,15 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Eliminar post | Mi Blog{% endblock %}
+
+{% block content %}
+    <h1>Eliminar post</h1>
+    <p>¿Seguro que querés eliminar el post <strong>{{ post.titulo }}</strong>? Esta acción no se puede deshacer.</p>
+
+    {# El borrado se hace por POST: entrar a esta página solo pide la confirmación #}
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="boton boton-peligro">Sí, eliminar</button>
+        <a href="{% url 'detalle_post' post.slug %}">Cancelar</a>
+    </form>
+{% endblock %}

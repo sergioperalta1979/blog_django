@@ -1,0 +1,27 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}{{ titulo_pagina }} | Mi Blog{% endblock %}
+
+{% block content %}
+    <h1>{{ titulo_pagina }}</h1>
+
+    {% if post and post.imagen %}
+        <p>Imagen actual:</p>
+        <img class="post-imagen" src="{{ post.imagen.url }}" alt="{{ post.titulo }}">
+    {% endif %}
+
+    {# enctype="multipart/form-data" es lo que permite que el navegador envíe el archivo de la imagen #}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="boton">{{ texto_boton }}</button>
+    </form>
+
+    <p class="acciones">
+        {% if post %}
+            <a href="{% url 'detalle_post' post.slug %}">Cancelar edición</a>
+        {% else %}
+            <a href="{% url 'lista_posts' %}">Cancelar</a>
+        {% endif %}
+    </p>
+{% endblock %}

@@ -10,7 +10,7 @@
         <h2>Últimos posts</h2>
         {% for post in posts %}
             <article class="post">
-                <h3>{{ post.titulo }}</h3>
+                <h3><a href="{% url 'detalle_post' post.slug %}">{{ post.titulo }}</a></h3>
                 <p class="post-datos">
                     Por {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y" }}
                 </p>
